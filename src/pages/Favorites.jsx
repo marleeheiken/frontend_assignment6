@@ -1,8 +1,13 @@
+import React, { useState, useEffect } from 'react';
 import MovieGrid from '../components/MovieGrid';
 
-function Favorites() {
-  // Placeholder - students will implement localStorage retrieval
-  const favoriteMovies = [];
+const Favorites = () => {
+  const [favoriteMovies, setfavoriteMovies] = useState([]);
+
+  useEffect(() => {
+    const favorites = JSON.parse(localStorage.getItem('favoriteMovie')) || [];
+    setfavoriteMovies(favorites);
+  }, []);
 
   return (
     <main className="main-content">
